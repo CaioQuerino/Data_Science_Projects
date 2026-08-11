@@ -1,8 +1,7 @@
-version: "3.9"
 services:
   postgres:
     image: postgres:16-alpine
-    container_name: ecommerce-postgres
+    container_name: analytics-postgres
     restart: unless-stopped
     env_file:
       - .env
@@ -18,7 +17,7 @@ services:
 
   pgadmin:
     image: dpage/pgadmin4:latest
-    container_name: ecommerce-pgadmin
+    container_name: analytics-pgadmin
     restart: unless-stopped
     ports:
       - "8080:80"
