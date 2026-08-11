@@ -1,0 +1,17 @@
+erDiagram
+    USERS ||--|| CONFIGURATIONS : possui
+    CONFIGURATIONS ||--o{ PERIOD_SETTINGS : define
+    USERS ||--o{ GLUCOSE_READINGS : registra
+    USERS ||--o{ MEALS : registra
+    MEALS ||--o{ MEAL_ITEMS : contem
+    FOODS ||--o{ MEAL_ITEMS : compoe
+    USERS ||--o{ INSULIN_APPLICATIONS : registra
+
+    USERS { integer id PK string name string timezone string created_at }
+    CONFIGURATIONS { integer id PK integer user_id FK float target_glucose_mg_dl float sensitivity_mg_dl_per_u float default_ic_ratio_g_per_u float iob_duration_hours }
+    PERIOD_SETTINGS { integer configuration_id PK string period PK float ic_ratio_g_per_u }
+    GLUCOSE_READINGS { integer id PK integer user_id FK string measured_at float glucose_mg_dl string source string context }
+    MEALS { integer id PK integer user_id FK string consumed_at string period float premeal_glucose_mg_dl }
+    MEAL_ITEMS { integer id PK integer meal_id FK integer food_id FK float quantity float carbohydrates_g float protein_g float fat_g float fiber_g float calories_kcal }
+    FOODS { integer id PK string source string external_id string name float carbohydrates_g float protein_g float fat_g float fiber_g float calories_kcal }
+    INSULIN_APPLICATIONS { integer id PK integer user_id FK string applied_at float units string insulin_type }
